@@ -40,6 +40,8 @@ import { toast } from "react-toastify";
 import { useIsOwner } from "../hooks/hooks";
 import InsightsIcon from "@mui/icons-material/Insights";
 import HistoryIcon from "@mui/icons-material/History";
+import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
+import SensorsIcon from "@mui/icons-material/Sensors";
 const baseScrollbar = css`
   background-color: ${(props) => props.theme.sidebar.background};
   border-right: 1px solid rgba(0, 0, 0, 0.12);
@@ -105,6 +107,10 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ items }) => {
   const [openDataSpace, setOpenDataSpace] = useState(false);
   const [openTraining, setOpenTraining] = useState(false);
   const [openFrostEntities, setOpenFrostEntities] = useState(false);
+  const [openReports, setOpenReports] = useState(false);
+  const handleReports = () => {
+    setOpenReports(!openReports);
+  };
   const handleDataSpace = () => {
     setOpenDataSpace(!openDataSpace);
     setOpenFrostEntities(false);
@@ -238,6 +244,7 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ items }) => {
     const isFrostEntity = frostEntityPaths.includes(location.pathname);
     const isKnowledgeSection = knowledgePaths.includes(location.pathname);
     const isDataSpace = location.pathname.startsWith("/data-spaces");
+    setOpenReports(location.pathname.startsWith("/reports"));
 
     if (isFrostEntity) {
       setOpenDataSpace(true);
@@ -812,50 +819,87 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ items }) => {
 
 
 
-          <LinkCustom
-            to="/reports"
-            onClick={(event) => {
-              if (
-                (currentUrl === "/dashboard" ||
-                  currentUrl === "/contact" ||
-                  currentUrl === "/database/frost" ||
-                  currentUrl === "/database/node_red" ||
-                  currentUrl === "/database/web_app") &&
-                !group_id
-              ) {
-                event.preventDefault();
-              }
-            }}
+          <ListItemButton
+            onClick={handleReports}
+            disabled={
+              (currentUrl === "/dashboard" ||
+                currentUrl === "/contact" ||
+                currentUrl === "/database/frost" ||
+                currentUrl === "/database/node_red" ||
+                currentUrl === "/database/web_app") &&
+              !group_id
+            }
           >
-            <ListItem key={"Reports"} disablePadding>
-              <ListItemButton
-                selected={location.pathname === "/reports"}
-                disabled={
-                  (currentUrl === "/dashboard" ||
-                    currentUrl === "/contact" ||
-                    currentUrl === "/database/frost" ||
-                    currentUrl === "/database/node_red" ||
-                    currentUrl === "/database/web_app") &&
-                  !group_id
-                }
-              >
-                <ListItemIcon>
-                  <TextSnippetIcon
-                    style={{
-                      color: "white",
-                    }}
-                  />
-                </ListItemIcon>
-                <ListItemText
-                  primaryTypographyProps={{ fontSize: "18px" }}
-                  style={{
-                    color: "white",
-                  }}
-                  primary={"Reports"}
-                />
-              </ListItemButton>
-            </ListItem>
-          </LinkCustom>
+            <ListItemIcon>
+              <TextSnippetIcon
+                style={{
+                  color: "white",
+                }}
+              />
+            </ListItemIcon>
+            <ListItemText
+              primaryTypographyProps={{ fontSize: "18px" }}
+              style={{
+                color: "white",
+              }}
+              primary={"Reports"}
+            />
+            {openReports ? (
+              <ExpandLess style={{ color: "white" }} />
+            ) : (
+              <ExpandMore style={{ color: "white" }} />
+            )}
+          </ListItemButton>
+          <Collapse in={openReports} timeout="auto" unmountOnExit>
+            <List component="div" disablePadding>
+              <LinkCustom to="/reports/logs">
+                <ListItem key={"Logs"} disablePadding>
+                  <ListItemButton
+                    selected={location.pathname === "/reports/logs"}
+                  >
+                    <ListItemIcon>
+                      <ReceiptLongIcon
+                        style={{
+                          color: "white",
+                          marginLeft: "20px",
+                        }}
+                      />
+                    </ListItemIcon>
+                    <ListItemText
+                      style={{
+                        color: "white",
+                      }}
+                      primaryTypographyProps={{ fontSize: "18px" }}
+                      primary={"Logs"}
+                    />
+                  </ListItemButton>
+                </ListItem>
+              </LinkCustom>
+              <LinkCustom to="/reports/sensor_data">
+                <ListItem key={"Sensor Data"} disablePadding>
+                  <ListItemButton
+                    selected={location.pathname === "/reports/sensor_data"}
+                  >
+                    <ListItemIcon>
+                      <SensorsIcon
+                        style={{
+                          color: "white",
+                          marginLeft: "20px",
+                        }}
+                      />
+                    </ListItemIcon>
+                    <ListItemText
+                      style={{
+                        color: "white",
+                      }}
+                      primaryTypographyProps={{ fontSize: "18px" }}
+                      primary={"Sensor Data"}
+                    />
+                  </ListItemButton>
+                </ListItem>
+              </LinkCustom>
+            </List>
+          </Collapse>
           <LinkCustom to="/contact">
             <ListItem key={"Contact"} disablePadding>
               <ListItemButton selected={location.pathname === "/contact"}>

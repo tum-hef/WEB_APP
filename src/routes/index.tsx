@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 import { useKeycloak } from "@react-keycloak/web";
 import HomePage from "../pages/Home";
 import { PrivateRoute } from "./utils";
@@ -44,6 +44,7 @@ import Contact from "../pages/Contact";
 import WebAppTraining from "../pages/training/WebApp";
 import Details from "../pages/details";
 import Reports from "../pages/Reports";
+import SensorDataReport from "../pages/reports/SensorDataReport";
 import ListDatastreamPerDevice from "../pages/devices/ListDatastreamPerDevice";
 import Observations from "../pages/devices/Observations";
 import ReactGA from "react-ga4";
@@ -108,7 +109,13 @@ const AppRouter = (props: any) => {
                     component={ListClients}
                   />
                   <Route exact path="/impressum" component={Impressum} />
-                  <PrivateRoute exact path="/reports" component={Reports} />
+                  <Redirect exact from="/reports" to="/reports/logs" />
+                  <PrivateRoute exact path="/reports/logs" component={Reports} />
+                  <PrivateRoute
+                    exact
+                    path="/reports/sensor_data"
+                    component={SensorDataReport}
+                  />
                   <PrivateRoute exact path="/details" component={Details} />
                   <PrivateRoute
                     exact
