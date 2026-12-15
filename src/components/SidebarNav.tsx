@@ -41,7 +41,8 @@ import { useIsOwner } from "../hooks/hooks";
 import InsightsIcon from "@mui/icons-material/Insights";
 import HistoryIcon from "@mui/icons-material/History";
 import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
-import SensorsIcon from "@mui/icons-material/Sensors";
+import DevicesOtherIcon from "@mui/icons-material/DevicesOther";
+import LabelIcon from "@mui/icons-material/Label";
 const baseScrollbar = css`
   background-color: ${(props) => props.theme.sidebar.background};
   border-right: 1px solid rgba(0, 0, 0, 0.12);
@@ -875,13 +876,13 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ items }) => {
                   </ListItemButton>
                 </ListItem>
               </LinkCustom>
-              <LinkCustom to="/reports/sensor_data">
-                <ListItem key={"Sensor Data"} disablePadding>
+              <LinkCustom to="/reports/device">
+                <ListItem key={"By Device"} disablePadding>
                   <ListItemButton
-                    selected={location.pathname === "/reports/sensor_data"}
+                    selected={location.pathname === "/reports/device"}
                   >
                     <ListItemIcon>
-                      <SensorsIcon
+                      <DevicesOtherIcon
                         style={{
                           color: "white",
                           marginLeft: "20px",
@@ -893,7 +894,53 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ items }) => {
                         color: "white",
                       }}
                       primaryTypographyProps={{ fontSize: "18px" }}
-                      primary={"Sensor Data"}
+                      primary={"By Device"}
+                    />
+                  </ListItemButton>
+                </ListItem>
+              </LinkCustom>
+              <LinkCustom to="/reports/observed_property">
+                <ListItem key={"By Observed Property"} disablePadding>
+                  <ListItemButton
+                    selected={location.pathname === "/reports/observed_property"}
+                  >
+                    <ListItemIcon>
+                      <DeviceThermostatIcon
+                        style={{
+                          color: "white",
+                          marginLeft: "20px",
+                        }}
+                      />
+                    </ListItemIcon>
+                    <ListItemText
+                      style={{
+                        color: "white",
+                      }}
+                      primaryTypographyProps={{ fontSize: "18px" }}
+                      primary={"By Observed Property"}
+                    />
+                  </ListItemButton>
+                </ListItem>
+              </LinkCustom>
+              <LinkCustom to="/reports/device_group">
+                <ListItem key={"By Device Group"} disablePadding>
+                  <ListItemButton
+                    selected={location.pathname === "/reports/device_group"}
+                  >
+                    <ListItemIcon>
+                      <LabelIcon
+                        style={{
+                          color: "white",
+                          marginLeft: "20px",
+                        }}
+                      />
+                    </ListItemIcon>
+                    <ListItemText
+                      style={{
+                        color: "white",
+                      }}
+                      primaryTypographyProps={{ fontSize: "18px" }}
+                      primary={"By Device Group"}
                     />
                   </ListItemButton>
                 </ListItem>

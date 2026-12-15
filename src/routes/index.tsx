@@ -44,7 +44,9 @@ import Contact from "../pages/Contact";
 import WebAppTraining from "../pages/training/WebApp";
 import Details from "../pages/details";
 import Reports from "../pages/Reports";
-import SensorDataReport from "../pages/reports/SensorDataReport";
+import DeviceReport from "../pages/reports/DeviceReport";
+import ObservedPropertyReport from "../pages/reports/ObservedPropertyReport";
+import DeviceGroupReport from "../pages/reports/DeviceGroupReport";
 import ListDatastreamPerDevice from "../pages/devices/ListDatastreamPerDevice";
 import Observations from "../pages/devices/Observations";
 import ReactGA from "react-ga4";
@@ -111,10 +113,16 @@ const AppRouter = (props: any) => {
                   <Route exact path="/impressum" component={Impressum} />
                   <Redirect exact from="/reports" to="/reports/logs" />
                   <PrivateRoute exact path="/reports/logs" component={Reports} />
+                  <PrivateRoute exact path="/reports/device" component={DeviceReport} />
                   <PrivateRoute
                     exact
-                    path="/reports/sensor_data"
-                    component={SensorDataReport}
+                    path="/reports/observed_property"
+                    component={ObservedPropertyReport}
+                  />
+                  <PrivateRoute
+                    exact
+                    path="/reports/device_group"
+                    component={DeviceGroupReport}
                   />
                   <PrivateRoute exact path="/details" component={Details} />
                   <PrivateRoute
