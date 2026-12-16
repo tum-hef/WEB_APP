@@ -18,6 +18,7 @@ import { format } from "date-fns";
 import axios from "axios";
 import { toast } from "react-toastify";
 import SaveAltIcon from "@mui/icons-material/SaveAlt";
+import { frostApiUrl } from "../utils/serviceUrls";
 
 // allow using process.env without installing node types
 declare const process: any;
@@ -215,10 +216,9 @@ function GraphObservationsPerDatastream({
   };
  
   const fetchObservations = useCallback(() => {
-    const backend_url = process.env.REACT_APP_FROST_URL;
     axios
       .get(
-        `https://${frostServerPort}-${backend_url}/FROST-Server/v1.0/Datastreams(${id})/Observations?$orderby=phenomenonTime desc&$top=${GRAPH_INITIAL_POINTS}`,
+        `${frostApiUrl(frostServerPort)}/Datastreams(${id})/Observations?$orderby=phenomenonTime desc&$top=${GRAPH_INITIAL_POINTS}`,
         {
           headers: {
             "Content-Type": "application/json",
@@ -289,13 +289,11 @@ function GraphObservationsPerDatastream({
 
   const filterObservations = async () => {
     try {
-      const backend_url = process.env.REACT_APP_FROST_URL;
-  
       const startDate = new Date(start_date).toISOString();
       const endDate = new Date(end_date).toISOString();
   
       const filterQuery = `phenomenonTime ge ${startDate} and phenomenonTime le ${endDate}`;
-      const baseUrl = `https://${frostServerPort}-${backend_url}/FROST-Server/v1.0/Datastreams(${id})/Observations?$filter=${encodeURIComponent(
+      const baseUrl = `${frostApiUrl(frostServerPort)}/Datastreams(${id})/Observations?$filter=${encodeURIComponent(
         filterQuery
       )}&$orderby=phenomenonTime&$top=${OBSERVATIONS_PAGE_SIZE}`;
   

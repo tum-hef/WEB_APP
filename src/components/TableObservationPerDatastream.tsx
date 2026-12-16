@@ -10,6 +10,7 @@ import SaveAltIcon from "@mui/icons-material/SaveAlt";
 import DataTableCard from "./DataGrid";
 import DataTableCardV2 from "./DataGridServerSide";
 import { toast } from "react-toastify";
+import { frostApiUrl } from "../utils/serviceUrls";
 
 const style = {
   position: "absolute",
@@ -87,8 +88,7 @@ function TableObservationPerDatastream({
       if (frostServerPort === null) return;
       setLoading(true);
 
-      const backend_url = process.env.REACT_APP_FROST_URL;
-      let url = `https://${frostServerPort}-${backend_url}/FROST-Server/v1.0/Datastreams(${id})/Observations`;
+      let url = `${frostApiUrl(frostServerPort)}/Datastreams(${id})/Observations`;
 
       if (pageLinks[newPage]) {
         url = pageLinks[newPage];
@@ -197,10 +197,8 @@ function TableObservationPerDatastream({
 
   const getCsvData = async () => {
     const csvData: string[][] = [["ID", "Result", "Phenomenon Time"]];
-    const backend_url = process.env.REACT_APP_FROST_URL;
-
     // ✅ Base URL (navigation-based, not filter-based)
-    let baseUrl = `https://${frostServerPort}-${backend_url}/FROST-Server/v1.0/Datastreams(${id})/Observations`;
+    let baseUrl = `${frostApiUrl(frostServerPort)}/Datastreams(${id})/Observations`;
 
     const filters: string[] = [];
 

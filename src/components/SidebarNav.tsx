@@ -23,6 +23,7 @@ import "../vendor/perfect-scrollbar.css";
 import { useKeycloak } from "@react-keycloak/web";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
+import { grafanaUrl, nodeRedUrl } from "../utils/serviceUrls";
 import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import SchoolIcon from "@mui/icons-material/School";
@@ -566,7 +567,7 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ items }) => {
 
           {nodeRedPort && process.env.REACT_APP_NODERED_URL && (
             <a
-              href={`https://${nodeRedPort}-${process.env.REACT_APP_NODERED_URL}`}
+              href={nodeRedUrl(nodeRedPort)}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -650,7 +651,7 @@ const SidebarNav: React.FC<SidebarNavProps> = ({ items }) => {
 
           {grafanaPort && process.env.REACT_APP_GRAFANA_URL && (
             <a
-              href={`https://${grafanaPort}-${process.env.REACT_APP_GRAFANA_URL}`}
+              href={grafanaUrl(grafanaPort)}
               target="_blank"
               rel="noopener noreferrer"
               style={{
