@@ -26,9 +26,6 @@ ENV NODE_ENV=production
 # Copy built frontend from builder
 COPY --from=builder /app/build /usr/share/nginx/html
 
-# Copy .env to the static folder (optional, depending on frontend usage)
-COPY .env /usr/share/nginx/html/.env
-
 # Add custom nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
